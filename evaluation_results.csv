@@ -1,0 +1,60 @@
+question,rag_response,groundedness_score,relevance_score
+"What were Infosys's consolidated revenue, YoY growth (reported and constant currency), adjusted operating margin, and net profit for fiscal year 2026?","Answer:
+Based on the provided excerpts from the Infosys Integrated Annual Report 2025-26:
+
+* **Consolidated Revenue:** ₹1,78,650 crore (also stated as over US$20 billion)
+* **YoY Revenue Growth (Reported Currency):** 9.6%
+* **YoY Revenue Growth (Constant Currency):** 3.1%
+* **Adjusted Operating Margin:** 21%
+* **Net Profit:** *Not mentioned* in the provided context excerpts.
+
+Source:
+Infosys Integrated Annual Report 2025-26, Pages 18, 33, 77",5,5
+"How did Infosys's revenue distribute across geographic regions and business segments in FY 2026, and which business segment recorded the highest operating margin?","Answer:
+Based on the provided excerpts from the report, the specific quantitative breakdowns and segment-level operating margins requested are partially missing:
+
+* **Geographic Revenue Distribution:** 
+  * The report notes that geographic revenue disclosures are located in *Note 2.18, Revenue from operations*; however, the specific numeric breakdown of revenue across geographic regions for FY 2026 is **not provided** in the retrieved excerpts.
+
+* **Business Segment Revenue Distribution:**
+  * **By Business Activity (Standalone):** Software and IT consulting accounts for 100% of the entity's turnover (Page 142). Standalone revenue from operations totaled ₹1,48,819 crore, consisting of:
+    * Revenue from software services: ₹1,47,806 crore
+    * Revenue from products and platforms: ₹1,013 crore (Page 254)
+  * **Consolidated Revenue from Operations:** ₹1,78,650 crore (Page 33).
+  * **Identified Reportable Segments:** The report names the business segments as *Financial Services* (including Finacle), *Retail, Consumer Packaged Goods and Logistics*, *Energy, Utilities, Resources and Services*, *Communication, Telecom OEM and Media*, *Hi-Tech*, *Life Sciences and Healthcare*, and *All other segments* (India, Japan, China, Infosys Public Services) (Page 355). However, the specific numeric revenue figures/percentages allocated to each business segment for FY 2026 are **not provided** in the retrieved excerpts.
+
+* **Operating Margin by Business Segment:**
+  * Infosys reported an overall company adjusted operating margin of **21%** (Page 18).
+  * The specific operating margins for individual business segments and **which business segment recorded the highest operating margin** are **not mentioned** in the retrieved excerpts.
+
+Source:
+[Infosys Integrated Annual Report 2025-26, Page(s) 18, 33, 142, 254, 355]",5,5
+"What is Infosys's Capital Allocation Policy, and what were the details of the share buyback and dividend payouts declared in fiscal 2026?","Answer:
+**Capital Allocation Policy:**
+* **Distribution Target:** Effective from fiscal 2025 (revised and adopted effective April 18, 2024, for the 5-year period ending in fiscal 2029), the Company expects to return approximately 85% of its free cash flow cumulatively over a five-year period through semi-annual dividends and/or share buybacks / special dividends. 
+* **Dividend Progression:** The Company expects to progressively increase its annual dividend per share (excluding special dividends, if any).
+* **Definition:** Free cash flow is defined as net cash provided by operating activities less capital expenditure as per the Consolidated Statement of Cash Flows prepared under IFRS. Dividend and buyback amounts include applicable taxes.
+
+**Dividend Payouts Declared in Fiscal 2026:**
+* **Interim Dividend:** ₹23 per equity share paid during the year ended March 31, 2026.
+* **Final Dividend:** ₹25 per share announced for fiscal 2026 (subject to shareholders' approval in the ensuing AGM).
+
+**Share Buyback Details (Fiscal 2026):**
+* **Approval & Completion:** Approved by the Board on September 11, 2025, and completed in December 2025.
+* **Buyback Amount & Value:** Buyback of fully paid-up equity shares of face value of ₹5 each for a total amount of ₹18,000 crore.
+
+**Cumulative Return (Fiscals 2025 and 2026):**
+* Through dividends and buybacks, the Company has returned approximately ₹55,523 crore, which represents 82.1% of the free cash flow for fiscals 2025 and 2026 combined.
+
+Source:
+[Infosys Integrated Annual Report 2025-26, Pages 26, 36, 73, 321]",5,5
+"What are the six core value pools of the Infosys AI-First Value Framework, and how do Infosys Topaz Fabric and Infosys Topaz AI Next differ?","Answer:
+**Six Core Value Pools:**
+The retrieved context mentions that the Infosys AI-First Value Framework defines six value pools through which AI can deliver business impact; however, the specific names and details of these six core value pools are **not mentioned** in the provided excerpts.
+
+**Difference between Infosys Topaz Fabric and Infosys Topaz AI Next:**
+* **Infosys Topaz Fabric:** Designed for clients who have already made AI investments and are looking for a composable, modular agentic AI platform to accelerate their AI journey. It acts as an enterprise-grade AI services layer that operationalizes AI by embedding enterprise context across data, applications, processes, and systems.
+* **Infosys Topaz AI Next:** Designed for clients looking for an end-to-end, vertically integrated AI platform to reimagine their core business processes. It is a unified AI platform that enables AI-driven orchestration of complex, multi-agent enterprise workflows across humans, AI agents, and enterprise systems by combining EdgeVerve's product innovation with Infosys' global scale.
+
+Source:
+[Infosys Integrated Annual Report 2025-26, Page 23, Page 28, Page 87]",5,5
