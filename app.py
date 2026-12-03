@@ -5,14 +5,20 @@ try:
 except ImportError:
     pass
 
+import os
 import streamlit as st
-from rag_pipeline import get_retriever, get_llm, ask_finsight
 
 st.set_page_config(
     page_title="FinSight RAG | Infosys FY26 Financial Intelligence",
     page_icon="📊",
     layout="wide"
 )
+
+# Sync Streamlit Cloud secrets to environment variables before importing pipeline
+if "GOOGLE_API_KEY" in st.secrets:
+    os.environ["AIzaSyDo43dd8PM1RwpYQmdGLdvGKWXuEyXXxE8"] = st.secrets["AIzaSyDo43dd8PM1RwpYQmdGLdvGKWXuEyXXxE8"]
+
+from rag_pipeline import get_retriever, get_llm, ask_finsight
 
 @st.cache_resource(show_spinner="Loading Hybrid Retriever (ChromaDB + BM25) & Gemini LLM...")
 def load_pipeline():
@@ -82,5 +88,5 @@ if st.button("Analyze Report", type="primary"):
                         st.markdown(f"**Chunk {i} — Page {page_num}**")
                         st.text(doc.page_content)
                         st.divider()
-        except Exception:
-            st.error("Gemini API is temporarily overloaded (503). Please wait 5 seconds and click 'Analyze Report' again.")
+        except Exception as e:
+            st.error(f"Error: {e}")

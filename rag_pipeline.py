@@ -78,16 +78,15 @@ def get_llm(temperature=0.2):
     models = [
         "gemini-3.5-flash-lite",
         "gemini-3.1-flash-lite",
-        "gemini-3.6-flash",
-        "gemini-3.7-flash"
+        "gemini-3.8-flash",
+        "gemini-3.6-flash"
     ]
     llms = [
         ChatGoogleGenerativeAI(
             model=m,
             temperature=temperature,
-            timeout=12,
-            max_retries=0,
-            thinking_budget=0
+            timeout=15,
+            max_retries=1
         )
         for m in models
     ]
