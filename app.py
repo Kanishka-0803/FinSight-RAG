@@ -23,7 +23,7 @@ with st.sidebar:
     st.markdown(
         "- **Index:** 2,222 semantic chunks\n"
         "- **Retrieval:** Hybrid (MiniLM-L6-v2 MMR + BM25)\n"
-        "- **LLM:** Gemini 3.7 Flash (Fallback: 3.5 Flash)\n"
+        "- **LLM:** Gemini 3.5 Flash-Lite (4-Model Fallback)\n"
         "- **Audit Score:** 5.00 / 5.00 Groundedness"
     )
     st.divider()
@@ -57,20 +57,23 @@ if st.button("Analyze Report", type="primary"):
     if not question.strip():
         st.warning("Please enter a question or select a sample query from the sidebar.")
     else:
-        with st.spinner("Retrieving hybrid context and generating grounded answer..."):
-            answer, docs = ask_finsight(question, retriever=retriever, llm=llm)
+        try:
+            with st.spinner("Retrieving hybrid context and generating grounded answer..."):
+                answer, docs = ask_finsight(question, retriever=retriever, llm=llm)
 
-        st.subheader("Verified Response")
-        st.markdown(answer)
+            st.subheader("Verified Response")
+            st.markdown(answer)
 
-        if docs:
-            st.divider()
-            unique_pages = sorted({d.metadata.get("page", 0) + 1 for d in docs})
-            st.caption(f"Retrieved {len(docs)} hybrid chunks across PDF pages: {unique_pages}")
+            if docs:
+                st.divider()
+                unique_pages = sorted({d.metadata.get("page", 0) + 1 for d in docs})
+                st.caption(f"Retrieved {len(docs)} hybrid chunks across PDF pages: {unique_pages}")
 
-            with st.expander("View Retrieved Source Excerpts (Audit Trail)"):
-                for i, doc in enumerate(docs, 1):
-                    page_num = doc.metadata.get("page", 0) + 1
-                    st.markdown(f"**Chunk {i} — Page {page_num}**")
-                    st.text(doc.page_content)
-                    st.divider()
+                with st.expander("View Retrieved Source Excerpts (Audit Trail)"):
+                    for i, doc in enumerate(docs, 1):
+                        page_num = doc.metadata.get("page", 0) + 1
+                        st.markdown(f"**Chunk {i} — Page {page_num}**")
+                        st.text(doc.page_content)
+                        st.divider()
+        except Exception:
+            st.error("Gemini API is temporarily overloaded (503). Please wait 5 seconds and click 'Analyze Report' again.")

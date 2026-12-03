@@ -1,4 +1,5 @@
 import os
+import time
 os.environ["HF_HUB_OFFLINE"] = "1"
 
 from dotenv import load_dotenv
@@ -44,14 +45,13 @@ def extract_text(response) -> str:
     return str(response.content).strip()
 
 class HybridRetriever:
-    def __init__(self, persist_directory=DB_DIR, k=8):
+    def __init__(self, persist_directory=DB_DIR, k=5):
         self.k = k
         embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
         self.vectorstore = Chroma(persist_directory=persist_directory, embedding_function=embeddings)
         self.dense_retriever = self.vectorstore.as_retriever(
-            search_type="mmr", search_kwargs={"k": k, "fetch_k": 25}
+            search_type="mmr", search_kwargs={"k": k, "fetch_k": 20}
         )
-        # Build BM25 keyword retriever directly from stored Chroma chunks
         stored = self.vectorstore.get(include=["documents", "metadatas"])
         all_docs = [
             Document(page_content=text, metadata=meta)
@@ -63,7 +63,6 @@ class HybridRetriever:
     def invoke(self, query: str):
         dense_docs = self.dense_retriever.invoke(query)
         sparse_docs = self.bm25_retriever.invoke(query)
-        # Deduplicate while preserving top results from both dense + keyword search
         seen = set()
         merged = []
         for doc in dense_docs + sparse_docs:
@@ -71,49 +70,48 @@ class HybridRetriever:
             if key not in seen:
                 seen.add(key)
                 merged.append(doc)
-        return merged[:12]
+        return merged[:8]
 
 def get_retriever():
-    return HybridRetriever(persist_directory=DB_DIR, k=8)
+    return HybridRetriever(persist_directory=DB_DIR, k=5)
 
 def get_llm(temperature=0.2):
-    primary = ChatGoogleGenerativeAI(
-        model="gemini-3.7-flash",
-        temperature=temperature,
-        timeout=30,
-        max_retries=2
-    )
-    fallback = ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash",
-        temperature=temperature,
-        timeout=30,
-        max_retries=2
-    )
-    return primary.with_fallbacks([fallback])
+    models = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-3.6-flash",
+        "gemini-3.7-flash"
+    ]
+    llms = [
+        ChatGoogleGenerativeAI(
+            model=m,
+            temperature=temperature,
+            timeout=12,
+            max_retries=0,
+            thinking_budget=0
+        )
+        for m in models
+    ]
+    return llms[0].with_fallbacks(llms[1:])
 
 def ask_finsight(question: str, retriever=None, llm=None):
     retriever = retriever or get_retriever()
     llm = llm or get_llm(temperature=0.2)
 
-    print("1. Retrieving top chunks (Dense + BM25 Hybrid)...")
+    t0 = time.time()
     docs = retriever.invoke(question)
+    t1 = time.time()
+
     if not docs:
         return "Sorry, this is out of my knowledge base.", []
-
-    pages = [d.metadata.get("page", 0) + 1 for d in docs]
-    print(f"   -> Retrieved pages: {pages}")
 
     context = "\n\n".join(
         [f"[Document Page: {d.metadata.get('page', 0) + 1}]\n{d.page_content}" for d in docs]
     )
 
     prompt = f"{SYSTEM_PROMPT}\n\n###Context\n{context}\n\n###Question\n{question}\n\nAnswer:"
-    print("2. Calling Gemini API...")
     response = llm.invoke(prompt)
-    return extract_text(response), docs
+    t2 = time.time()
 
-if __name__ == "__main__":
-    test_q = "What were Infosys's consolidated revenue, YoY growth (reported and constant currency), adjusted operating margin, and net profit for FY26 (2025-26)?"
-    print("Querying FinSight RAG...\n")
-    answer, _ = ask_finsight(test_q)
-    print("\n" + answer)
+    print(f"[Latency] Retrieval: {t1 - t0:.2f}s | LLM: {t2 - t1:.2f}s | Total: {t2 - t0:.2f}s")
+    return extract_text(response), docs
