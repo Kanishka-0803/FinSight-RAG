@@ -75,6 +75,10 @@ def get_retriever():
     return HybridRetriever(persist_directory=DB_DIR, k=5)
 
 def get_llm(temperature=0.2):
+    api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise ValueError("Missing GOOGLE_API_KEY in environment or Streamlit Secrets.")
+
     models = [
         "gemini-3.5-flash-lite",
         "gemini-3.1-flash-lite",
@@ -84,6 +88,7 @@ def get_llm(temperature=0.2):
     llms = [
         ChatGoogleGenerativeAI(
             model=m,
+            google_api_key=api_key,
             temperature=temperature,
             timeout=15,
             max_retries=1

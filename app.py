@@ -14,13 +14,22 @@ st.set_page_config(
     layout="wide"
 )
 
-if "GOOGLE_API_KEY" in st.secrets:
-    os.environ["GOOGLE_API_KEY"] = st.secrets["GOOGLE_API_KEY"]
+api_key = ""
+try:
+    api_key = st.secrets.get("GOOGLE_API_KEY") or st.secrets.get("GEMINI_API_KEY") or ""
+except Exception:
+    pass
+
+if not api_key:
+    api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY") or ""
+
+if api_key:
+    os.environ["GOOGLE_API_KEY"] = api_key
 
 from rag_pipeline import get_retriever, get_llm, ask_finsight
 
 @st.cache_resource(show_spinner="Loading Hybrid Retriever (ChromaDB + BM25) & Gemini LLM...")
-def load_pipeline():
+def load_pipeline(_key_present: bool):
     retriever = get_retriever()
     llm = get_llm(temperature=0.2)
     return retriever, llm
@@ -55,7 +64,7 @@ with st.sidebar:
 st.header("FinSight RAG — Enterprise Financial Q&A & Audit Assistant")
 st.write("Ask verifiable questions grounded strictly in the **Infosys Integrated Annual Report 2025–26** with page-level citations.")
 
-retriever, llm = load_pipeline()
+retriever, llm = load_pipeline(bool(api_key))
 
 default_q = st.session_state.get("selected_query", "")
 question = st.text_area(
