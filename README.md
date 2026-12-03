@@ -10,6 +10,8 @@
 
 FinSight RAG is a Retrieval-Augmented Generation (RAG) pipeline built to extract grounded financial metrics, segment breakdowns, capital allocation policies, and AI strategy insights from the **383-page Infosys Integrated Annual Report 2025–26**.
 
+**Live App:** [https://finsight-rag-01.streamlit.app/](https://finsight-rag-01.streamlit.app/)
+
 ![FinSight RAG Interface](demo_ui.png)
 
 ---
