@@ -14,9 +14,8 @@ st.set_page_config(
     layout="wide"
 )
 
-# Sync Streamlit Cloud secrets to environment variables before importing pipeline
 if "GOOGLE_API_KEY" in st.secrets:
-    os.environ["AIzaSyDo43dd8PM1RwpYQmdGLdvGKWXuEyXXxE8"] = st.secrets["AIzaSyDo43dd8PM1RwpYQmdGLdvGKWXuEyXXxE8"]
+    os.environ["GOOGLE_API_KEY"] = st.secrets["GOOGLE_API_KEY"]
 
 from rag_pipeline import get_retriever, get_llm, ask_finsight
 
@@ -88,5 +87,5 @@ if st.button("Analyze Report", type="primary"):
                         st.markdown(f"**Chunk {i} — Page {page_num}**")
                         st.text(doc.page_content)
                         st.divider()
-        except Exception as e:
-            st.error(f"Error: {e}")
+        except Exception:
+            st.error("Unable to generate a response right now. Please verify your API key in Streamlit Secrets or try again in a few seconds.")
