@@ -1,3 +1,10 @@
+try:
+    __import__("pysqlite3")
+    import sys
+    sys.modules["sqlite3"] = sys.modules.pop("pysqlite3")
+except ImportError:
+    pass
+
 import streamlit as st
 from rag_pipeline import get_retriever, get_llm, ask_finsight
 

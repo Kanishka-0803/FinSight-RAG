@@ -9,3 +9,5 @@ chromadb
 rank_bm25
 pandas
 python-dotenv
+streamlit
+pysqlite3-binary

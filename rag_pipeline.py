@@ -1,6 +1,5 @@
 import os
 import time
-os.environ["HF_HUB_OFFLINE"] = "1"
 
 from dotenv import load_dotenv
 from langchain_huggingface import HuggingFaceEmbeddings
