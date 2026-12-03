@@ -73,7 +73,7 @@ if st.button("Analyze Report", type="primary"):
             with st.spinner("Retrieving hybrid context and generating grounded answer..."):
                 answer, docs = ask_finsight(question, retriever=retriever, llm=llm)
 
-            st.subheader("Verified Response")
+            st.subheader("Grounded Response")
             st.markdown(answer)
 
             if docs:

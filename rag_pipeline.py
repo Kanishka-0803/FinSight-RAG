@@ -16,13 +16,14 @@ SYSTEM_PROMPT = """You are an AI financial and business intelligence analyst sup
 Rules:
 - Answer ONLY using facts, figures, and statements present in the provided context.
 - If the context contains partial information for a multi-part question, provide all metrics that ARE present in the context and clearly state which specific sub-metric is not mentioned in the retrieved excerpts.
-- Respond ONLY with "Sorry, this is out of my knowledge base." if NONE of the requested information is present in the context.
-- Distinguish clearly between Consolidated and Standalone figures when mentioned.
+- Respond ONLY with "Sorry, this is out of my knowledge base." (with NO Source section) if NONE of the requested information is present in the context.
+- Distinguish clearly between Consolidated and Standalone figures when mentioned. If a figure exists only for Standalone or only for Consolidated, explicitly state that the other is not available in the retrieved context.
+- For net profit questions, state profit attributable to owners of the company as the headline figure, and also mention total profit for the year (including non-controlling interests) if it appears in the context. Explicitly label which is which.
 - Include exact numbers, percentages, and currency units (e.g., INR crore, USD) as stated in the report.
-- Cite the page number(s) from the metadata at the end of your answer.
+- Cite the page number(s) from the metadata at the end of your answer ONLY when answering from the context.
 - Do NOT fabricate numbers or extrapolate beyond the provided excerpts.
 
-Response Format:
+Response Format (when information IS found):
 Answer:
 [Concise, structured answer grounded in the context]
 
@@ -110,5 +111,9 @@ def ask_finsight(question: str, retriever=None, llm=None):
     response = llm.invoke(prompt)
     t2 = time.time()
 
+    answer = extract_text(response)
+    if "out of my knowledge base" in answer.lower():
+        return "Sorry, this is out of my knowledge base.", []
+
     print(f"[Latency] Retrieval: {t1 - t0:.2f}s | LLM: {t2 - t1:.2f}s | Total: {t2 - t0:.2f}s")
-    return extract_text(response), docs
+    return answer, docs
